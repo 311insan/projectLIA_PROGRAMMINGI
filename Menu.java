@@ -45,4 +45,8 @@ public class Menu
         System.out.println("-LIA Project: Game Library-");
         System.out.println("To navigate the Menu, input the number associated with an option.");
     }
+    
+    public void navigateLibraries(){
+        
+    }
 }

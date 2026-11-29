@@ -1,0 +1,10 @@
+#BlueJ class context
+#Sun Nov 29 18:32:58 EST 2026
+comment0.target=Review
+comment0.text=\r\n Write a description of class Reviews here.\r\n\r\n @author (your name)\r\n @version (a version number or a date)\r\n
+comment1.params=reviewerName rating10
+comment1.target=Review(java.lang.String, int)
+comment1.text=\r\n Constructor for objects of class Reviews\r\n
+comment2.params=review
+comment2.target=void addReview(java.lang.String)
+numComments=3

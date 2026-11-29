@@ -10,7 +10,7 @@ public class Library
 {
     private ArrayList<Game> games;
     private int nGames;
-    private String owner;
+    private Person owner;
     
     /**
      * Constructor for objects of class Library
@@ -24,7 +24,7 @@ public class Library
     //Start GameSession:
     
     public void startGameSession(Game game){
-        GameSession gameSession = new GameSession(System.currentTimeMillis(), game);
+        GameSession gameSession = new GameSession(System.currentTimeMillis(), game, owner);
     }
     
     //List Games:
@@ -80,11 +80,11 @@ public class Library
     
     //Getter & Setter methods for fields:
     
-    public void setOwner(String ownerName){
-        owner = ownerName;
+    public void setOwner(Person owner){
+        this.owner = owner;
     }
     
-    public String getOwner(){
+    public Person getOwner(){
         return owner;
     }
     

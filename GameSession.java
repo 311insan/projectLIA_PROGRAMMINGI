@@ -11,13 +11,16 @@ public class GameSession
     private long endTime;
     private int gameSessionDuration;
     private Game game;
+    private Person owner;
 
     /**
      * Constructor for objects of class GameSession
      */
-    public GameSession(long startTime, Game game)
+    public GameSession(long startTime, Game game, Person owner)
     {
         this.startTime = startTime;
+        this.game = game;
+        this.owner = owner;
     }
     
     public void endGameSession(){
@@ -26,6 +29,6 @@ public class GameSession
     }
     
     public void printLog(){
-        System.out.println("-GameSsession log-");
+        System.out.println("-GameSession log-");
     }
 }

@@ -1,0 +1,30 @@
+#BlueJ class context
+#Sun Nov 29 18:32:58 EST 2026
+comment0.target=Game
+comment0.text=\r\n Write a description of class Game here.\r\n\r\n @author (your name)\r\n @version (a version number or a date)\r\n
+comment1.target=Game()
+comment1.text=\r\n Constructor for objects of class Game\r\n
+comment10.params=developer
+comment10.target=void setDeveloper(java.lang.String)
+comment11.target=java.lang.String getDeveloper()
+comment12.params=publisher
+comment12.target=void setPublisher(java.lang.String)
+comment13.target=java.lang.String getPublisher()
+comment14.params=isMultiplayer
+comment14.target=void setIfMultiplayer(boolean)
+comment15.target=boolean isMultiplayer()
+comment16.params=reviewerName rating10
+comment16.target=void addReview(java.lang.String, int)
+comment2.params=name
+comment2.target=void setName(java.lang.String)
+comment3.target=java.lang.String getName()
+comment4.params=genre
+comment4.target=void setGenre(java.lang.String)
+comment5.target=java.lang.String getGenre()
+comment6.params=platform
+comment6.target=void setPlatform(java.lang.String)
+comment7.target=java.lang.String getPlatform()
+comment8.params=ageRating
+comment8.target=void setAgeRating(java.lang.String)
+comment9.target=java.lang.String getAgeRating()
+numComments=17

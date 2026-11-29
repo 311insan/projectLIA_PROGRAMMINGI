@@ -1,0 +1,20 @@
+#BlueJ class context
+#Sun Nov 29 18:37:46 EST 2026
+comment0.target=Library
+comment0.text=\r\n Write a description of class Library here.\r\n\r\n @author (your name)\r\n @version (a version number or a date)\r\n
+comment1.target=Library()
+comment1.text=\r\n Constructor for objects of class Library\r\n
+comment2.params=game
+comment2.target=void startGameSession(Game)
+comment3.target=void listAllGames()
+comment4.params=genre
+comment4.target=void listOfGenre(java.lang.String)
+comment5.params=platform
+comment5.target=void listOfPlatform(java.lang.String)
+comment6.params=ageRating
+comment6.target=void listOfAgeRating(java.lang.String)
+comment7.target=void printLibraryDetails()
+comment8.params=owner
+comment8.target=void setOwner(Person)
+comment9.target=Person getOwner()
+numComments=10

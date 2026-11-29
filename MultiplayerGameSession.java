@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 
 /**
  * Write a description of class MultiplayerGameSession here.
@@ -7,15 +8,27 @@
  */
 public class MultiplayerGameSession extends GameSession
 {
-    private int nPlayers;
+    private ArrayList<Person> players;
     
     /**
      * Constructor for objects of class MultiplayerGameSession
      */
-    public MultiplayerGameSession(long startTime, Game game, int nPlayers)
+    public MultiplayerGameSession(long startTime, Game game, Person owner)
     {
-        super(startTime, game);
-        this.nPlayers = nPlayers;
+        super(startTime, game, owner);
+        players = new ArrayList<>();
+        players.add(owner);
     }
     
+    public void addPlayer(Person player){
+        players.add(player);
+    }
+    
+    public void removePlayer(Person player){
+        
+    }
+    
+    public void printLog(){
+        
+    }
 }
