@@ -15,7 +15,7 @@ public class Library
     /**
      * Constructor for objects of class Library
      */
-    public Library()
+    public Library(Person owner)
     {
         games = new ArrayList<>();
         nGames = games.size();

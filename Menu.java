@@ -9,7 +9,7 @@ import java.util.Scanner;
  */
 public class Menu
 {
-    private HashMap<String, Library> libraries;
+    private HashMap<Person, Library> libraries;
     private InputReader reader;
 
     /**
@@ -33,7 +33,7 @@ public class Menu
         
     }
     
-    public void newLibrary(String owner){
+    public void newLibrary(Person owner){
         //makes new library
     }
     
