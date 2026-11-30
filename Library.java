@@ -92,4 +92,8 @@ public class Library
         return owner;
     }
     
+    //Add game:
+    public void addGame(Game game){
+        games.add(game);
+    }
 }
