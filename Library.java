@@ -41,7 +41,7 @@ public class Library
         }
     }
     
-    public void listOfGenre(String genre){
+    public void listGamesOfGenre(String genre){
         int index = 0;
         for(Game game : games){
             if(game.getGenre().equals(genre)){
@@ -51,7 +51,7 @@ public class Library
         }
     }
     
-    public void listOfPlatform(String platform){
+    public void listGamesOfPlatform(String platform){
         int index = 0;
         for(Game game : games){
             if(game.getPlatform().equals(platform)){
@@ -61,7 +61,7 @@ public class Library
         }
     }
     
-    public void listOfAgeRating(String ageRating){
+    public void listGamesOfAgeRating(String ageRating){
         int index = 0;
         for(Game game : games){
             if(game.getAgeRating().equals(ageRating)){
@@ -69,6 +69,10 @@ public class Library
                 index++;
             }
         }
+    }
+    
+    public void listTopRatedGames(){
+        
     }
     
     //Print Library Details:

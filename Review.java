@@ -9,7 +9,7 @@ public class Review
 {
     private String reviewerName;
     private int rating;
-    private String review;
+    private String textReview;
 
     /**
      * Constructor for objects of class Reviews
@@ -20,8 +20,20 @@ public class Review
         rating = rating10;
     }
     
-    public void addReview(String review){
-        this.review = review;
+    public void addTextReview(String review){
+        textReview = review;
+    }
+    
+    public int getRating10(){
+        return rating;
+    }
+    
+    public String getTextReview(){
+        return textReview;
+    }
+    
+    public String getReviewerName(){
+        return reviewerName;
     }
     
 }

@@ -17,6 +17,7 @@ public class Game
     private String publisher;
     private String developer;
     private boolean isMultiplayer;
+    private int rating10;
 
     /**
      * Constructor for objects of class Game
@@ -84,10 +85,21 @@ public class Game
         return isMultiplayer;
     }
     
-    // Add review:
+    //reviews:
     public void addReview(String reviewerName, int rating10){
         Review review = new Review(reviewerName, rating10);
         reviews.add(review);
     }
     
+    public void listAllReviews(){
+        
+    }
+    
+    public void calculateOverallRating10(){
+        
+    }
+    
+    public int getRating10(){
+        return rating10;
+    }
 }
