@@ -36,6 +36,6 @@ public class MultiplayerGameSession extends GameSession
     }
     
     public void printLog(){
-        
+        System.out.println("- Multiplayer GameSession log-");
     }
 }

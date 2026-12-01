@@ -92,7 +92,10 @@ public class Game
     }
     
     public void listAllReviews(){
-        
+        int i = 0;
+        for (Review review : reviews){
+            System.out.println(i + ":" + review.getReviewerName() + " — " + review.getRating10());
+        }
     }
     
     public void calculateOverallRating10(){
