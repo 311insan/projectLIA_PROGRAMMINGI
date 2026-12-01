@@ -21,7 +21,8 @@ public class Menu
     }
     
     public static void main(String[] args){
-        
+        Menu menu = new Menu();
+        menu.start();
     }
     
     public void start(){
