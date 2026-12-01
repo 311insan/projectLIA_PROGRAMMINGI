@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Iterator;
 
 /**
  * Write a description of class MultiplayerGameSession here.
@@ -25,7 +26,13 @@ public class MultiplayerGameSession extends GameSession
     }
     
     public void removePlayer(Person player){
-        
+        Iterator<Person> it = players.iterator();
+        while(it.hasNext()){
+            Person aPlayer = it.next();
+            if(aPlayer.equals(player)){
+                it.remove();
+            }
+        }
     }
     
     public void printLog(){
