@@ -1,5 +1,6 @@
 import java.util.HashMap;
 import java.util.Scanner;
+import java.util.ArrayList;
 
 /**
  * Write a description of class Menu here.
@@ -10,6 +11,7 @@ import java.util.Scanner;
 public class Menu
 {
     private HashMap<Person, Library> libraries;
+    private ArrayList<Person> persons;
     private InputReader reader;
 
     /**
@@ -18,6 +20,8 @@ public class Menu
     public Menu()
     {
         reader = new InputReader();
+        libraries = new HashMap<>();
+        persons = new ArrayList<>();
     }
     
     public static void main(String[] args){
@@ -41,6 +45,7 @@ public class Menu
     
     public void newPerson(String name){
         Person person = new Person(name);
+        newLibrary(person);
     }
     
     public Person personOfName(String name){
@@ -52,8 +57,16 @@ public class Menu
         return null;
     }
     
-    public void listAllLibraries(){
-        //prints out all libraries
+    public void listAllPersons(){
+        int i = 0;
+        for(Person person : libraries.keySet()){
+            persons.add(person);
+            System.out.println(i + ": " + person.getName());
+        }
+    }
+    
+    public Game gameOfName(String name){
+        return null;
     }
     
     public void welcome(){
