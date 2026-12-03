@@ -86,8 +86,8 @@ public class Game
     }
     
     //reviews:
-    public void addReview(String reviewerName, int rating10){
-        Review review = new Review(reviewerName, rating10);
+    public void addReview(Person reviewer, int rating10){
+        Review review = new Review(reviewer, rating10);
         reviews.add(review);
     }
     
