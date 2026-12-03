@@ -35,7 +35,21 @@ public class Menu
     }
     
     public void newLibrary(Person owner){
-        //makes new library
+        Library library = new Library(owner);
+        libraries.put(owner, library);
+    }
+    
+    public void newPerson(String name){
+        Person person = new Person(name);
+    }
+    
+    public Person personOfName(String name){
+        for(Person person : libraries.keySet()){
+            if(person.getName().equals(name)){
+                return person;
+            }
+        }
+        return null;
     }
     
     public void listAllLibraries(){

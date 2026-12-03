@@ -24,4 +24,8 @@ public class Person
     public void setName(String name){
         this.name = name;
     }
+    
+    public Person getPerson(String name){
+        return (this.name.equals(name))? this : null;
+    }
 }
