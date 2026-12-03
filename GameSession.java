@@ -29,6 +29,6 @@ public class GameSession
     }
     
     public void printLog(){
-        System.out.println("-GameSession log-");
+        System.out.println("-GameSession log-\n" + gameSessionDuration);
     }
 }
