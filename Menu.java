@@ -12,6 +12,7 @@ public class Menu
 {
     private HashMap<Person, Library> libraries;
     private ArrayList<Person> persons;
+    private ArrayList<Game> games;
     private InputReader reader;
 
     /**
@@ -22,6 +23,7 @@ public class Menu
         reader = new InputReader();
         libraries = new HashMap<>();
         persons = new ArrayList<>();
+        games = new ArrayList<>();
     }
     
     public static void main(String[] args){

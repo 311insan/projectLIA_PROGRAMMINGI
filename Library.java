@@ -8,7 +8,7 @@ import java.util.ArrayList;
  */
 public class Library
 {
-    private ArrayList<Game> games;
+    private ArrayList<Game> libraryGames;
     private int nGames;
     private Person owner;
     
@@ -17,8 +17,8 @@ public class Library
      */
     public Library(Person owner)
     {
-        games = new ArrayList<>();
-        nGames = games.size();
+        libraryGames = new ArrayList<>();
+        nGames = libraryGames.size();
     }
     
     //Start GameSession:
@@ -32,7 +32,7 @@ public class Library
     public void listAllGames(){
         if(nGames != 0){
             int index = 0;
-            for(Game game : games){
+            for(Game game : libraryGames){
                 System.out.println(index + ": " + game.getName());
                 index++;
             }
@@ -43,7 +43,7 @@ public class Library
     
     public void listGamesOfGenre(String genre){
         int index = 0;
-        for(Game game : games){
+        for(Game game : libraryGames){
             if(game.getGenre().equals(genre)){
                 System.out.println(index + ": " + game.getName());
                 index++;
@@ -53,7 +53,7 @@ public class Library
     
     public void listGamesOfPlatform(String platform){
         int index = 0;
-        for(Game game : games){
+        for(Game game : libraryGames){
             if(game.getPlatform().equals(platform)){
                 System.out.println(index + ": " + game.getName());
                 index++;
@@ -63,7 +63,7 @@ public class Library
     
     public void listGamesOfAgeRating(String ageRating){
         int index = 0;
-        for(Game game : games){
+        for(Game game : libraryGames){
             if(game.getAgeRating().equals(ageRating)){
                 System.out.println(index + ": " + game.getName());
                 index++;
@@ -94,6 +94,6 @@ public class Library
     
     //Add game:
     public void addGame(Game game){
-        games.add(game);
+        libraryGames.add(game);
     }
 }
