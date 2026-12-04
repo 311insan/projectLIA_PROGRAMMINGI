@@ -72,7 +72,13 @@ public class Library
     }
     
     public void listTopRatedGames(){
-        
+        int index = 0;
+        for (Game game : libraryGames){
+            if(game.getRating10() <= 5){
+                System.out.println(index + ": " + game.getName() + game.getRating10());
+                index++;
+            }
+        }
     }
     
     //Print Library Details:

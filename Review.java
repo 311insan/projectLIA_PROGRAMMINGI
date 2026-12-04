@@ -24,6 +24,7 @@ public class Review
     }
     
     public void addTextReview(String review){
+        usersReviews.put(reviewer, review);
         textReview = review;
     }
     
