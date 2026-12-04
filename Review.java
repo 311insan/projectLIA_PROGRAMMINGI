@@ -8,7 +8,7 @@ import java.util.HashMap;
  */
 public class Review
 {
-    private Person reviewer;
+    private String reviewer;
     private int rating;
     private String textReview;
     private HashMap usersReviews;
@@ -16,7 +16,7 @@ public class Review
     /**
      * Constructor for objects of class Reviews
      */
-    public Review(Person reviewer, int rating10)
+    public Review(String reviewer, int rating10)
     {
         this.reviewer = reviewer;
         rating = rating10;
@@ -32,11 +32,15 @@ public class Review
         return rating;
     }
     
+    public HashMap getUsersReviews(){
+        return usersReviews;
+    }
+    
     public String getTextReview(){
         return textReview;
     }
     
-    public Person getReviewerName(){
+    public String getReviewerName(){
         return reviewer;
     }
     
