@@ -19,6 +19,7 @@ public class Menu
     private boolean newGame = false;
     private Person currentUser;
     private Game selectedGame;
+    private Library userLibrary;
 
     /**
      * Constructor for objects of class Menu
@@ -64,6 +65,16 @@ public class Menu
         newLibrary(person);
     }
     
+    public void newGame(String name){
+        if(gameOfName(name) == null){
+            Game game = new Game(name);
+            userLibrary.addGame(game);
+            System.out.println("Game " + name + " was created.");
+        } else{
+            System.out.println("Game " + name + " already exists.");
+        }
+    }
+    
     public Person personOfName(String name){
         for(Person person : libraries.keySet()){
             if(person.getName().equals(name)){
@@ -86,7 +97,7 @@ public class Menu
     }
     
     public Game gameOfName(String name){
-        for(Game game : libraries.get(currentUser).getLibraryGames()){
+        for(Game game : userLibrary.getLibraryGames()){
             if(game.getName().equals(name)){
                 return game;
             }
@@ -123,19 +134,19 @@ public class Menu
                 printDetails();
             }
             if(currentUser != null){
-                Library library = libraries.get(currentUser);
-                if(library.getNGames() == 0){
+                userLibrary = libraries.get(currentUser);
+                if(userLibrary.getNGames() == 0){
                     System.out.println("There are currently no games in " + input + "'s library.");
                     return "Input 'new Game' to add a new game to your library";
                 } else {
-                    library.listAllGames();
+                    userLibrary.listAllGames();
                 }
                 if(input.equals("new Game")){
                     newGame = true;
                     return "Please enter the name of the game.";
                 }
                 if(newGame == true){
-                    library.addGame(new Game(input));
+                    newGame(input);
                     newGame = false;
                     selectedGame = gameOfName(input);
                     return "Selected Game " + input + ".";

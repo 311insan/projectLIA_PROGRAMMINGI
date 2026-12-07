@@ -18,7 +18,7 @@ public class Library
     public Library(Person owner)
     {
         libraryGames = new ArrayList<>();
-        nGames = libraryGames.size();
+        nGames = 0;
     }
     
     //Start GameSession:
@@ -111,5 +111,6 @@ public class Library
     //Add game:
     public void addGame(Game game){
         libraryGames.add(game);
+        nGames = libraryGames.size();
     }
 }
