@@ -28,10 +28,6 @@ public class Game
         setName(name);
     }
     
-    public String toString(){
-        return name;
-    }
-    
     //Setter & Getter methods for fields:
     
     public void setName(String name){

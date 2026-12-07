@@ -111,8 +111,8 @@ public class Menu
     }
     
     public void printDetails(){
-        System.out.println("Current User: " + currentUser);
-        System.out.println("Selected Game: " + selectedGame);
+        System.out.println("Current User: " + currentUser.getName());
+        System.out.println("Selected Game: " + selectedGame.getName());
         System.out.println("");
     }
     
