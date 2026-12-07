@@ -20,7 +20,7 @@ public class InputReader
     
     public String getInput(){
         System.out.println("> ");
-        String inputLine = reader.nextLine().trim().toLowerCase();
+        String inputLine = reader.nextLine();
         return inputLine;
     }
 }

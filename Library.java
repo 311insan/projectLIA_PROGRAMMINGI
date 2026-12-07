@@ -86,6 +86,8 @@ public class Library
     public void printLibraryDetails(){
         System.out.println("Owner: " + owner);
         System.out.println("Number of games in Library: " + nGames);
+        System.out.println("");
+        listAllGames();
     }
     
     //Getter & Setter methods for fields:
@@ -96,6 +98,14 @@ public class Library
     
     public Person getOwner(){
         return owner;
+    }
+    
+    public int getNGames(){
+        return nGames;
+    }
+    
+    public ArrayList<Game> getLibraryGames(){
+        return libraryGames;
     }
     
     //Add game:

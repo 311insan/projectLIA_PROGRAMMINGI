@@ -28,4 +28,8 @@ public class Person
     public Person getPerson(String name){
         return (this.name.equals(name))? this : null;
     }
+    
+    public String toString(){
+        return name;
+    }
 }

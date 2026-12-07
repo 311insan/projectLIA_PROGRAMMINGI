@@ -22,9 +22,14 @@ public class Game
     /**
      * Constructor for objects of class Game
      */
-    public Game()
+    public Game(String name)
     {
         reviews = new ArrayList<>();
+        setName(name);
+    }
+    
+    public String toString(){
+        return name;
     }
     
     //Setter & Getter methods for fields:
@@ -94,7 +99,7 @@ public class Game
     public void listAllReviews(){
         int i = 0;
         for (Review review : reviews){
-            System.out.println(i + ":" + review.getReviewerName() + " — " + review.getRating10());
+            System.out.println(i + ":" + review.getReviewer() + " — " + review.getRating10());
         }
     }
     

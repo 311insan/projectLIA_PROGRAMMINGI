@@ -14,6 +14,11 @@ public class Menu
     private ArrayList<Person> persons;
     private ArrayList<Game> games;
     private InputReader reader;
+    private String input;
+    private boolean newPerson = false;
+    private boolean newGame = false;
+    private Person currentUser;
+    private Game selectedGame;
 
     /**
      * Constructor for objects of class Menu
@@ -33,11 +38,20 @@ public class Menu
     
     public void start(){
         boolean exit = false;
-        
+        welcome();
+        printDetails();
+        listAllPersons();
         while(!exit){
-            String input = reader.getInput();
+            input = reader.getInput();
+            if(input.equals("exit")){
+                exit = true;
+            } else{
+                System.out.println(navigateLibraries());
+            }
         }
-        
+        if(exit){
+            System.out.println("You may now close the program.");
+        }
     }
     
     public void newLibrary(Person owner){
@@ -60,23 +74,78 @@ public class Menu
     }
     
     public void listAllPersons(){
+        System.out.println("Input one of the following:");
+        System.out.println("");
         int i = 0;
         for(Person person : libraries.keySet()){
             persons.add(person);
             System.out.println(i + ": " + person.getName());
+            i++;
         }
+        System.out.println(i + ": new Person");
     }
     
     public Game gameOfName(String name){
+        for(Game game : libraries.get(currentUser).getLibraryGames()){
+            if(game.getName().equals(name)){
+                return game;
+            }
+        }
         return null;
     }
     
     public void welcome(){
         System.out.println("-LIA Project: Game Library-");
-        System.out.println("To navigate the Menu, input the number associated with an option.");
+        System.out.println("Enter 'exit' if you wish to close the program");
     }
     
-    public void navigateLibraries(){
-        
+    public void printDetails(){
+        System.out.println("Current User: " + currentUser);
+        System.out.println("Selected Game: " + selectedGame);
+        System.out.println("");
+    }
+    
+    public String navigateLibraries(){
+        printDetails();
+        if(currentUser == null){
+            if(personOfName(input) != null){
+                currentUser = personOfName(input);
+            }
+            if(input.equals("new Person")){
+                newPerson = true;
+                return "Please enter your name.";
+            }
+            if(newPerson == true){
+                newPerson(input);
+                newPerson = false;
+                currentUser = personOfName(input);
+                System.out.println("A new Person with the name " + input + " has been added.");
+                printDetails();
+            }
+            if(currentUser != null){
+                Library library = libraries.get(currentUser);
+                if(library.getNGames() == 0){
+                    System.out.println("There are currently no games in " + input + "'s library.");
+                    return "Input 'new Game' to add a new game to your library";
+                } else {
+                    library.listAllGames();
+                }
+                if(input.equals("new Game")){
+                    newGame = true;
+                    return "Please enter the name of the game.";
+                }
+                if(newGame == true){
+                    library.addGame(new Game(input));
+                    newGame = false;
+                    selectedGame = gameOfName(input);
+                    return "Selected Game " + input + ".";
+                }
+                if(gameOfName(input) != null){
+                    selectedGame = gameOfName(input);
+                    return "Selected Game " + input + ".";
+                }
+            }
+        }
+        return "invalid input";
     }
 }
