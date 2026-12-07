@@ -11,7 +11,7 @@ public class Review
     private Person reviewer;
     private int rating;
     private String textReview;
-    private HashMap usersReviews;
+    private HashMap<Person, String> usersReviews;
 
     /**
      * Constructor for objects of class Reviews
@@ -20,7 +20,7 @@ public class Review
     {
         this.reviewer = reviewer;
         rating = rating10;
-        usersReviews = new HashMap<String, String>();
+        usersReviews = new HashMap<>();
     }
     
     public void addTextReview(String review){
@@ -32,7 +32,7 @@ public class Review
         return rating;
     }
     
-    public HashMap getUsersReviews(){
+    public HashMap<Person, String> getUsersReviews(){
         return usersReviews;
     }
     
