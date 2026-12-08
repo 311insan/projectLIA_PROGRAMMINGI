@@ -151,6 +151,11 @@ public class Menu
     }
     
     public void perDefault(){
-        Person person = newPerson("Zero1");
+        Person person1 = newPerson("Zero1");
+        Person person2 = newPerson("GamerTag");
+        Person person3 = newPerson("lbcasb");
+        Person person4 = newPerson("siopachu");
+        
+        
     }
 }

@@ -12,6 +12,7 @@ public class Review
     private int rating;
     private String textReview;
     private HashMap<Person, String> usersReviews;
+    private String dateWritten;
 
     /**
      * Constructor for objects of class Reviews
@@ -44,5 +45,8 @@ public class Review
         return reviewer;
     }
     
+    public String getDateWritten(){
+        return dateWritten;
+    }
     
 }
