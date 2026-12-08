@@ -10,6 +10,7 @@ public class Person
 {
     private String name;
     private static ArrayList<Person> persons;
+    private Library library;
 
     /**
      * Constructor for objects of class Person
@@ -17,7 +18,7 @@ public class Person
     public Person(String name)
     {
         this.name = name;
-        Library library = new Library(this);
+        library = new Library(this);
         persons = new ArrayList<>();
         persons.add(this);
     }
@@ -28,6 +29,10 @@ public class Person
     
     public void setName(String name){
         this.name = name;
+    }
+    
+    public Library getLibrary(){
+        return library;
     }
     
     public static ArrayList<Person> getPersons(){

@@ -11,6 +11,9 @@ public class Library
     private ArrayList<Game> libraryGames;
     private int nGames;
     private Person owner;
+    private long endTime;
+    private int gameSessionDuration;
+    private long currentTime;
     
     /**
      * Constructor for objects of class Library
@@ -25,6 +28,7 @@ public class Library
     
     public void startGameSession(Game game){
         GameSession gameSession = new GameSession(System.currentTimeMillis(), game, owner);
+        
     }
     
     //List Games:

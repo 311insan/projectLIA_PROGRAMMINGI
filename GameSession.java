@@ -26,9 +26,10 @@ public class GameSession
     public void endGameSession(){
         endTime = System.currentTimeMillis();
         gameSessionDuration = (int) (endTime - startTime);
+        System.out.println(gameSessionDuration);
     }
     
     public void printLog(){
-        System.out.println("-GameSession log-\n" + gameSessionDuration);
+        System.out.println("-GameSession log-\n");
     }
 }

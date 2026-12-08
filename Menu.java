@@ -11,7 +11,6 @@ import java.util.ArrayList;
 public class Menu
 {
     private ArrayList<Person> persons;
-    private HashMap<Person, Library> libraries;
     private ArrayList<Game> games;
     private InputReader reader;
     private String input;
@@ -25,7 +24,6 @@ public class Menu
     public Menu()
     {
         reader = new InputReader();
-        libraries = new HashMap<>();
         games = new ArrayList<>();
         persons = Person.getPersons();
     }
@@ -55,14 +53,11 @@ public class Menu
     
     public void newLibrary(Person owner){
         Library library = new Library(owner);
-        libraries.put(owner, library);
     }
     
     public Person newPerson(String name){
         if(personOfName(name) == null){   
             Person person = new Person(name);
-            newLibrary(person);
-            persons.add(person);
             return person;
         }
         return null;
@@ -80,7 +75,7 @@ public class Menu
     }
     
     public Person personOfName(String name){
-        for(Person person : libraries.keySet()){
+        for(Person person : persons){
             if(person.getName().equals(name)){
                 return person;
             }
@@ -119,7 +114,10 @@ public class Menu
     }
     
     public void setSelectedGame(String gameName){
-        selectedGame = (gameOfName(gameName) != null)? gameOfName(gameName) : newGame(gameName);
+        selectedGame = (gameOfName(gameName) != null)? gameOfName(gameName) : null;
+        if(currentUser == null){ 
+            System.out.println("Game " + gameName + " does not exist");
+        }
     }
     
     public Game getSelectedGame(){
@@ -127,7 +125,7 @@ public class Menu
     }
     
     public void setUserLibrary(Person user){
-        userLibrary = libraries.get(user);
+        userLibrary = user.getLibrary();
     }
     
     public Library getUserLibrary(){
