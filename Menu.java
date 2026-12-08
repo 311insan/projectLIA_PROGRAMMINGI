@@ -15,8 +15,6 @@ public class Menu
     private ArrayList<Game> games;
     private InputReader reader;
     private String input;
-    private boolean newPerson = false;
-    private boolean newGame = false;
     private Person currentUser;
     private Game selectedGame;
     private Library userLibrary;
@@ -74,8 +72,10 @@ public class Menu
             Game game = new Game(name);
             userLibrary.addGame(game);
             return game;
+        } else{
+            userLibrary.addGame(gameOfName(name));
+            return gameOfName(name);
         }
-        return null;
     }
     
     public Person personOfName(String name){
@@ -108,6 +108,7 @@ public class Menu
     
     public void setCurrentUser(String userName){
         currentUser = (personOfName(userName) != null)? personOfName(userName) : newPerson(userName);
+        setUserLibrary(currentUser);
     }
     
     public Person getCurrentUser(){
@@ -122,6 +123,14 @@ public class Menu
         return selectedGame;
     }
     
+    public void setUserLibrary(Person user){
+        userLibrary = libraries.get(user);
+    }
+    
+    public Library getUserLibrary(){
+        return userLibrary;
+    }
+    
     public void welcome(){
         System.out.println("-LIA Project: Game Library-");
         System.out.println("Enter 'exit' if you wish to close the program");
@@ -129,7 +138,7 @@ public class Menu
     
     public void printDetails(){
         System.out.println((currentUser != null)? "Current User: " + currentUser.getName() : "N/A");
-        System.out.println((selectedGame != null)? "Current User: " + selectedGame.getName() : "N/A");
+        System.out.println((selectedGame != null)? "Selected Game: " + selectedGame.getName() : "N/A");
         System.out.println("");
     }
     

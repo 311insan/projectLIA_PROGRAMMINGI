@@ -59,7 +59,26 @@ public class MenuTest
         menu1.newLibrary(human);
         assertEquals(human, menu1.personOfName("Human"));
     }
+
+    @Test
+    public void setUserExisting()
+    {
+        Menu menu1 = new Menu();
+        Person person1 = new Person("Human");
+        menu1.setCurrentUser("Human");
+        assertEquals(person1, menu1.getCurrentUser());
+    }
+
+    @Test
+    public void setUserNew()
+    {
+        Menu menu1 = new Menu();
+        menu1.setCurrentUser("Human");
+        assertEquals(menu1.personOfName("Human"), menu1.getCurrentUser());
+    }
 }
+
+
 
 
 
