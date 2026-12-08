@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 
 /**
  * Write a description of class Person here.
@@ -8,6 +9,7 @@
 public class Person
 {
     private String name;
+    private static ArrayList<Person> persons;
 
     /**
      * Constructor for objects of class Person
@@ -15,6 +17,9 @@ public class Person
     public Person(String name)
     {
         this.name = name;
+        Library library = new Library(this);
+        persons = new ArrayList<>();
+        persons.add(this);
     }
     
     public String getName(){
@@ -23,5 +28,9 @@ public class Person
     
     public void setName(String name){
         this.name = name;
+    }
+    
+    public static ArrayList<Person> getPersons(){
+        return persons;
     }
 }

@@ -10,8 +10,8 @@ import java.util.ArrayList;
  */
 public class Menu
 {
-    private HashMap<Person, Library> libraries;
     private ArrayList<Person> persons;
+    private HashMap<Person, Library> libraries;
     private ArrayList<Game> games;
     private InputReader reader;
     private String input;
@@ -26,8 +26,8 @@ public class Menu
     {
         reader = new InputReader();
         libraries = new HashMap<>();
-        persons = new ArrayList<>();
         games = new ArrayList<>();
+        persons = Person.getPersons();
     }
     
     public static void main(String[] args){
@@ -62,6 +62,7 @@ public class Menu
         if(personOfName(name) == null){   
             Person person = new Person(name);
             newLibrary(person);
+            persons.add(person);
             return person;
         }
         return null;
@@ -89,12 +90,10 @@ public class Menu
     
     public void listAllPersons(){
         int i = 0;
-        for(Person person : libraries.keySet()){
-            persons.add(person);
+        for(Person person : persons){
             System.out.println(i + ": " + person.getName());
             i++;
         }
-        System.out.println(i + ": new Person");
     }
     
     public Game gameOfName(String name){
@@ -107,8 +106,12 @@ public class Menu
     }
     
     public void setCurrentUser(String userName){
-        currentUser = (personOfName(userName) != null)? personOfName(userName) : newPerson(userName);
-        setUserLibrary(currentUser);
+        currentUser = (personOfName(userName) != null)? personOfName(userName) : null;
+        if(currentUser != null){ 
+            setUserLibrary(currentUser); 
+        } else{
+            System.out.println("Person of name " + userName + " does not exist");
+        }
     }
     
     public Person getCurrentUser(){
