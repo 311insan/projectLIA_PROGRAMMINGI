@@ -60,7 +60,10 @@ public class Menu
             Person person = new Person(name);
             return person;
         }
-        return null;
+        else{
+            System.out.println("Person of name " + name + " already exists."); 
+            return personOfName(name);
+        }
     }
     
     public Game newGame(String name){
@@ -145,5 +148,9 @@ public class Menu
     
     public void navigateLibraries(){
         
+    }
+    
+    public void perDefault(){
+        Person person = newPerson("Zero1");
     }
 }
