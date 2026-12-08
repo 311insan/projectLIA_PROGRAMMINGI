@@ -47,7 +47,7 @@ public class Menu
             if(input.equals("exit")){
                 exit = true;
             } else{
-                System.out.println(navigateLibraries());
+                
             }
         }
         if(exit){
@@ -60,19 +60,22 @@ public class Menu
         libraries.put(owner, library);
     }
     
-    public void newPerson(String name){
-        Person person = new Person(name);
-        newLibrary(person);
+    public Person newPerson(String name){
+        if(personOfName(name) == null){   
+            Person person = new Person(name);
+            newLibrary(person);
+            return person;
+        }
+        return null;
     }
     
-    public void newGame(String name){
+    public Game newGame(String name){
         if(gameOfName(name) == null){
             Game game = new Game(name);
             userLibrary.addGame(game);
-            System.out.println("Game " + name + " was created.");
-        } else{
-            System.out.println("Game " + name + " already exists.");
+            return game;
         }
+        return null;
     }
     
     public Person personOfName(String name){
@@ -85,8 +88,6 @@ public class Menu
     }
     
     public void listAllPersons(){
-        System.out.println("Input one of the following:");
-        System.out.println("");
         int i = 0;
         for(Person person : libraries.keySet()){
             persons.add(person);
@@ -105,58 +106,34 @@ public class Menu
         return null;
     }
     
+    public void setCurrentUser(String userName){
+        currentUser = (personOfName(userName) != null)? personOfName(userName) : newPerson(userName);
+    }
+    
+    public Person getCurrentUser(){
+        return currentUser;
+    }
+    
+    public void setSelectedGame(String gameName){
+        selectedGame = (gameOfName(gameName) != null)? gameOfName(gameName) : newGame(gameName);
+    }
+    
+    public Game getSelectedGame(){
+        return selectedGame;
+    }
+    
     public void welcome(){
         System.out.println("-LIA Project: Game Library-");
         System.out.println("Enter 'exit' if you wish to close the program");
     }
     
     public void printDetails(){
-        System.out.println("Current User: " + currentUser.getName());
-        System.out.println("Selected Game: " + selectedGame.getName());
+        System.out.println((currentUser != null)? "Current User: " + currentUser.getName() : "N/A");
+        System.out.println((selectedGame != null)? "Current User: " + selectedGame.getName() : "N/A");
         System.out.println("");
     }
     
-    public String navigateLibraries(){
-        printDetails();
-        if(currentUser == null){
-            if(personOfName(input) != null){
-                currentUser = personOfName(input);
-            }
-            if(input.equals("new Person")){
-                newPerson = true;
-                return "Please enter your name.";
-            }
-            if(newPerson == true){
-                newPerson(input);
-                newPerson = false;
-                currentUser = personOfName(input);
-                System.out.println("A new Person with the name " + input + " has been added.");
-                printDetails();
-            }
-            if(currentUser != null){
-                userLibrary = libraries.get(currentUser);
-                if(userLibrary.getNGames() == 0){
-                    System.out.println("There are currently no games in " + input + "'s library.");
-                    return "Input 'new Game' to add a new game to your library";
-                } else {
-                    userLibrary.listAllGames();
-                }
-                if(input.equals("new Game")){
-                    newGame = true;
-                    return "Please enter the name of the game.";
-                }
-                if(newGame == true){
-                    newGame(input);
-                    newGame = false;
-                    selectedGame = gameOfName(input);
-                    return "Selected Game " + input + ".";
-                }
-                if(gameOfName(input) != null){
-                    selectedGame = gameOfName(input);
-                    return "Selected Game " + input + ".";
-                }
-            }
-        }
-        return "invalid input";
+    public void navigateLibraries(){
+        
     }
 }
