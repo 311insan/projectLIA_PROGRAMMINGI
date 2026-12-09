@@ -136,7 +136,12 @@ public class Game
     }
     
     public void calculateOverallRating10(){
+        int total = 0;
+        for(Review review : reviews){
+            total += review.getRating10();
+        }
         
+        rating10 = total /reviews.size();
     }
     
     public int getRating10(){

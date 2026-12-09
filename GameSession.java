@@ -9,9 +9,10 @@ public class GameSession
 {
     private long startTime;
     private long endTime;
-    private int gameSessionDuration;
-    private Game game;
-    private Person owner;
+    protected int gameSessionDuration;
+    protected String gameSessionDurationHMS;
+    protected Game game;
+    protected Person owner;
 
     /**
      * Constructor for objects of class GameSession
@@ -25,11 +26,19 @@ public class GameSession
     
     public void endGameSession(){
         endTime = System.currentTimeMillis();
-        gameSessionDuration = (int) (endTime - startTime);
-        System.out.println(gameSessionDuration);
+        gameSessionDuration = (int) (endTime - startTime)/1000;
+        
+        int hours = gameSessionDuration /3600;
+        int minutes = (gameSessionDuration %3600) / 60;
+        int seconds = gameSessionDuration % 60;
+        
+        String gameSessionDurationHMS = hours + "h " + minutes + "m " + seconds + "s";
     }
     
     public void printLog(){
-        System.out.println("-GameSession log-\n");
+        System.out.println("- GameSession log -");
+        System.out.println("Game: " + game);
+        System.out.println("Player: " + owner);
+        System.out.println("Duration: " + gameSessionDurationHMS);
     }
 }

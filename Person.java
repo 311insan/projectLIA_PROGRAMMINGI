@@ -38,4 +38,12 @@ public class Person
     public static ArrayList<Person> getPersons(){
         return persons;
     }
+    
+    public boolean equals(String name){
+        return (this.name.equals(name))? true : false;
+    }
+    
+    public String toString(){
+        return name;
+    }
 }

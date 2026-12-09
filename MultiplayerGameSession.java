@@ -35,7 +35,19 @@ public class MultiplayerGameSession extends GameSession
         }
     }
     
+    public void printPlayers(){
+        int i = 0;
+        for(Person player : players){
+            System.out.println(i + ": " + player);
+        }
+    }
+    
     public void printLog(){
-        System.out.println("- Multiplayer GameSession log-");
+        System.out.println("- Multiplayer GameSession log -");
+        System.out.println("Game: " + game);
+        System.out.println("Started by: " + owner);
+        System.out.print("Players: ");
+        printPlayers();
+        System.out.println("Duration: " + gameSessionDurationHMS);
     }
 }
