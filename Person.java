@@ -9,7 +9,7 @@ import java.util.ArrayList;
 public class Person
 {
     private String name;
-    private static ArrayList<Person> persons;
+    private static ArrayList<Person> persons = new ArrayList<>();
     private Library library;
 
     /**
@@ -19,7 +19,6 @@ public class Person
     {
         this.name = name;
         library = new Library(this);
-        persons = new ArrayList<>();
         persons.add(this);
     }
     

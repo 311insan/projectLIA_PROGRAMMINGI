@@ -36,15 +36,16 @@ public class Menu
     public void start(){
         boolean exit = false;
         welcome();
-        printDetails();
         listAllPersons();
+        if(currentUser == null){
+            pickUserMenu();
+        }
         while(!exit){
             input = reader.getInput();
             if(input.equals("exit")){
                 exit = true;
-            } else{
-                
             }
+            navigateLibraries();
         }
         if(exit){
             System.out.println("You may now close the program.");
@@ -88,9 +89,11 @@ public class Menu
     
     public void listAllPersons(){
         int i = 0;
-        for(Person person : persons){
-            System.out.println(i + ": " + person.getName());
-            i++;
+        if(persons != null){
+            for(Person person : persons){
+                System.out.println(i + ": " + person.getName());
+                i++;
+            }
         }
     }
     
@@ -137,7 +140,8 @@ public class Menu
     
     public void welcome(){
         System.out.println("-LIA Project: Game Library-");
-        System.out.println("Enter 'exit' if you wish to close the program");
+        System.out.println("Welcome! To navigate the menu, please enter the number associated with an option.");
+        System.out.println("Enter 'exit' if you wish to close the program.");
     }
     
     public void printDetails(){
@@ -148,6 +152,36 @@ public class Menu
     
     public void navigateLibraries(){
         
+    }
+    
+    public void pickUserMenu(){
+        System.out.println("Please select a user:");
+        listAllPersons();
+        int limit = persons.size();
+        System.out.println(limit + ": " + "New Person");
+        
+        boolean validInput = false;
+        while(!validInput){
+            input = reader.getInput();
+            try {
+                int option = Integer.parseInt(input);
+                if(option < limit){
+                    validInput = true;
+                    currentUser = persons.get(option);
+                    System.out.println("Hello " + currentUser + "!");
+                } else if(option == limit){
+                    validInput = true;
+                    System.out.println("Welcome! Please enter your name:");
+                    input = reader.getInput();
+                    currentUser = newPerson(input);
+                    System.out.println("Hello " + currentUser + "!");
+                }else{
+                    System.out.println(input + " is not a valid option. Please input a valid option.");
+                }
+            } catch (NumberFormatException e){
+                System.out.println(input + " is not a valid option. Please input a valid option.");
+            }
+        }
     }
     
     public void perDefault(){
