@@ -11,9 +11,9 @@ public class Game
     // instance variables - replace the example below with your own
     private String name;
     private String genre;
-    private String platform;
+    private Platform platform;
+    private AgeRating ageRating;
     private ArrayList<Review> reviews;
-    private String ageRating;
     private String publisher;
     private String developer;
     private boolean isMultiplayer;
@@ -47,18 +47,54 @@ public class Game
     }
     
     public void setPlatform(String platform){
-        this.platform = platform;
+        switch(platform.toLowerCase()){
+            case "pc": this.platform = Platform.PC;
+            break;
+            case "console": this.platform = Platform.CONSOLE;
+            break;
+            case "mobile": this.platform = Platform.MOBILE;
+            break;
+            case "vr": this.platform = Platform.VR;
+            break;
+            default: System.out.println("""
+            Invalid platform. The only valid platforms are:
+            0: PC
+            1: Console
+            2: Mobile
+            3: VR""");
+        }
     }
     
-    public String getPlatform(){
+    public Platform getPlatform(){
         return platform;
     }
     
     public void setAgeRating(String ageRating){
-        this.ageRating = ageRating;
+        switch(ageRating.toLowerCase()){
+            case "ec": this.ageRating = AgeRating.EC;
+            break;
+            case "e": this.ageRating = AgeRating.E;
+            break;
+            case "e10+": this.ageRating = AgeRating.E10;
+            break;
+            case "t": this.ageRating = AgeRating.T;
+            break;
+            case "m": this.ageRating = AgeRating.M;
+            break;
+            case "ao": this.ageRating = AgeRating.AO;
+            break;
+            default: System.out.println("""
+            Invalid age rating. The only valid age ratings are:
+            0: EC
+            1: E
+            2: E10+
+            3: T
+            4: M
+            5: AO""");
+        }
     }
     
-    public String getAgeRating(){
+    public AgeRating getAgeRating(){
         return ageRating;
     }
     
