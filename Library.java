@@ -25,9 +25,10 @@ public class Library
         libraryGames = new ArrayList<>();
         nGames = 0;
         setOwner(owner);
+        gameSessions = new ArrayList<>();
     }
     
-    //Start GameSession:
+    //GameSessions:
     
     public GameSession startGameSession(Game game){
         GameSession gameSession = new GameSession(System.currentTimeMillis(), game, owner, LocalDate.now());
@@ -40,6 +41,17 @@ public class Library
         gameSessions.add(multiplayerGameSession);
         multiplayerGameSession.setPlayers(players);
         return multiplayerGameSession;
+    }
+    
+    public void listAllGameSessions(){
+        if(gameSessions != null){
+            int i = 0;
+            for(GameSession gameSession : gameSessions){
+                System.out.println(i + ": " + gameSession);
+            }
+        } else{
+            System.out.println("There have been no game sessions yet.");
+        }
     }
     
     //List Games:
@@ -121,6 +133,10 @@ public class Library
     
     public ArrayList<Game> getLibraryGames(){
         return libraryGames;
+    }
+    
+    public ArrayList<GameSession> getGameSessions(){
+        return gameSessions;
     }
     
     //Add game:

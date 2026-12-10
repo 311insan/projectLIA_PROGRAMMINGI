@@ -101,6 +101,9 @@ public class Menu
                 System.out.println(i + ": " + game.getName());
                 i++;
             }
+        } else{
+            System.out.println("No games currently.");
+            System.out.println("");
         }
     }
     
@@ -180,7 +183,8 @@ public class Menu
             System.out.println("1: view library games");
             System.out.println("2: view all games");
             System.out.println("3: start game session (requires selected game)");
-            int limit = 3;
+            System.out.println("4: view my game sessions");
+            int limit = 4;
             validInput = false;
             if(input.equals("exit")){
                 return;
@@ -202,6 +206,9 @@ public class Menu
                             case 2: selectFromAllGamesMenu();
                             break;
                             case 3: startGameSessionMenu();
+                            break;
+                            case 4: gameSessionsMenu();
+                            break;
                         }
                         System.out.println("");
                     } else{
@@ -210,6 +217,37 @@ public class Menu
                 } catch(NumberFormatException e) {
                     invalidOption();
                 }
+            }
+        }
+    }
+    
+    public void gameSessionsMenu(){
+        System.out.println("Select a game session to view its log");
+        userLibrary.listAllGameSessions();
+        ArrayList<GameSession> gameSessions = userLibrary.getGameSessions();
+        int limit = gameSessions.size();
+        
+        validInput = false;
+        while(!validInput){
+            input = reader.getInput();
+            if(input.equals("exit")){
+                validInput = true;
+                return;
+            }
+            if(input.equals("back")){
+                validInput = true;
+                return;
+            }
+            try {
+                int option = Integer.parseInt(input);
+                if(option < limit && option >= 0){
+                    gameSessions.get(option).printLog();
+                    validInput = true;
+                }else{
+                    invalidOption();
+                }
+            } catch (NumberFormatException e){
+                invalidOption();
             }
         }
     }
@@ -236,10 +274,11 @@ public class Menu
                     if(option <= limit && option >= 0){
                         switch(option){
                             case 0: gameSessionMenu();
+                            
                             break;
-                            case 1: 
+                            case 1: multiplayerGameSessionMenu();
+                            break;
                         }
-                        System.out.println("");
                     } else{
                         invalidOption();
                     }
@@ -247,7 +286,7 @@ public class Menu
                     invalidOption();
                 }
             }
-        } else if(!isInLibrary(selectedGame)){
+        } else if(selectedGame != null && !isInLibrary(selectedGame)){
             System.out.println("Your selected game is not in your library.");
         } else {
             System.out.println("You must select a game to be able to start a game session");
@@ -255,14 +294,95 @@ public class Menu
     }
     
     public void gameSessionMenu(){
+        System.out.println("-Game Session-");
         GameSession gameSession = userLibrary.startGameSession(selectedGame);
+        System.out.println("The game session is running...");
+        System.out.println("0: end the gameSession");
+        while(!validInput){
+            input = reader.getInput();
+            try{
+                int option = Integer.parseInt(input);
+                if(option == 0){
+                    gameSession.end();
+                    gameSession.printLog();
+                    validInput = true;
+                } else{
+                    invalidOption();
+                }
+            } catch(NumberFormatException e){
+                invalidOption();
+            }
+        }
     }
     
     public void multiplayerGameSessionMenu(){
         ArrayList<Person> players = new ArrayList();
         players.add(currentUser);
-        MultiplayerGameSession multiplayerGameSession = userLibrary.startMultiplayerGameSession(selectedGame, players);
-        
+        System.out.println("-Multiplayer Game Session-");
+        System.out.println("0: add players");
+        System.out.println("1: start the game session with just one player");
+        int limit = 1;
+        while(!validInput){
+            input = reader.getInput();
+            if(input.equals("exit")){
+                validInput = true;
+                return;
+            }
+            if(input.equals("back")){
+                validInput = true;
+                return;
+            }
+            try {
+                int option = Integer.parseInt(input);
+                if(option <= limit && option >= 0){
+                    switch(option){
+                        case 0: System.out.println("Enter the number of players you wish to add");
+                        try{
+                            option = Integer.parseInt(input);
+                            System.out.println("Enter their names:");
+                            for(int i = 1; i <= option; i++){
+                                while(!validInput){
+                                    input = reader.getInput();
+                                    if(personOfName(input) != null){
+                                        players.add(personOfName(input));
+                                        validInput = true;
+                                        System.out.println(input + " was added successfully");
+                                    } else{
+                                        System.out.println("Person of name " + input + " does not exist");
+                                    }
+                                }
+                                validInput = false;
+                            }
+                        } catch(NumberFormatException e){
+                            System.out.println("'" + input + "' is not a number.");
+                        }
+                        case 1: MultiplayerGameSession multiplayerGameSession = userLibrary.startMultiplayerGameSession(selectedGame, players);
+                        System.out.println("The game session is running...");
+                        System.out.println("0: end the gameSession");
+                        while(!validInput){
+                            input = reader.getInput();
+                            try{
+                                option = Integer.parseInt(input);
+                                if(option == 0){
+                                    multiplayerGameSession.end();
+                                    multiplayerGameSession.printLog();
+                                    validInput = true;
+                                } else{
+                                    invalidOption();
+                                }
+                            } catch(NumberFormatException e){
+                                invalidOption();
+                            }
+                        }
+                        break;
+                    }
+                }else{
+                    invalidOption();
+                }
+            } catch (NumberFormatException e){
+                invalidOption();
+            }
+        }
     }
     
     public void selectLibraryGameMenu(){
@@ -333,7 +453,7 @@ public class Menu
     }
     
     public void selectFromAllGamesMenu(){
-        System.out.println("These are all the games known by this program across libraries. You may select one");
+        System.out.println("These are all the games known by this program across libraries. You may select one:");
         listAllGames();
         int limit = games.size();
         

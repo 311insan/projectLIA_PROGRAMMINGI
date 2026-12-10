@@ -26,7 +26,7 @@ public class GameSession
         this.date = date;
     }
     
-    public void endGameSession(){
+    public void end(){
         endTime = System.currentTimeMillis();
         gameSessionDuration = (int) (endTime - startTime)/1000;
         
@@ -34,7 +34,7 @@ public class GameSession
         int minutes = (gameSessionDuration %3600) / 60;
         int seconds = gameSessionDuration % 60;
         
-        String gameSessionDurationHMS = hours + "h " + minutes + "m " + seconds + "s";
+        gameSessionDurationHMS = hours + "h " + minutes + "m " + seconds + "s";
     }
     
     public void printLog(){
@@ -43,6 +43,10 @@ public class GameSession
         System.out.println("Game: " + game.getName());
         System.out.println("Player: " + owner);
         System.out.println("Duration: " + gameSessionDurationHMS);
+    }
+    
+    public void addMessage(){
+        
     }
     
     public String toString(){

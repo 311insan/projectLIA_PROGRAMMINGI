@@ -56,4 +56,8 @@ public class MultiplayerGameSession extends GameSession
         printPlayers();
         System.out.println("Duration: " + gameSessionDurationHMS);
     }
+    
+    public String toString(){
+        return date + ": " + game.getName() + " (multiplayer)";
+    }
 }
