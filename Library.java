@@ -41,7 +41,7 @@ public class Library
                 index++;
             }
         } else{
-            System.out.println("empty");
+            System.out.println("The library is empty.");
         }
     }
     
@@ -87,7 +87,7 @@ public class Library
     
     //Print Library Details:
     
-    public void printLibraryDetails(){
+    public void printDetails(){
         System.out.println("Owner: " + owner);
         System.out.println("Number of games in Library: " + nGames);
         System.out.println("");

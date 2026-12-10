@@ -17,6 +17,7 @@ public class Menu
     private Person currentUser;
     private Game selectedGame;
     private Library userLibrary;
+    private boolean validInput;
 
     /**
      * Constructor for objects of class Menu
@@ -37,11 +38,8 @@ public class Menu
         boolean exit = false;
         welcome();
         listAllPersons();
-        if(currentUser == null){
-            pickUserMenu();
-        }
+        pickUserMenu();
         while(!exit){
-            input = reader.getInput();
             if(input.equals("exit")){
                 exit = true;
             }
@@ -145,13 +143,36 @@ public class Menu
     }
     
     public void printDetails(){
-        System.out.println((currentUser != null)? "Current User: " + currentUser.getName() : "N/A");
-        System.out.println((selectedGame != null)? "Selected Game: " + selectedGame.getName() : "N/A");
+        System.out.println((currentUser != null)? "Current User: " + currentUser.getName() : "unselected");
+        System.out.println((selectedGame != null)? "Selected Game: " + selectedGame.getName() : "unselected");
         System.out.println("");
     }
     
     public void navigateLibraries(){
-        
+        if(currentUser != null){
+            System.out.println("Please select an option:");
+            System.out.println("0: print library details");
+            System.out.println("1: view library games");
+            int limit = 1;
+            validInput = false;
+            while(!validInput){
+                input = reader.getInput();
+                try{
+                    int option = Integer.parseInt(input);
+                    if(option <= limit){
+                        validInput = true;
+                        switch(option){
+                            case 0: userLibrary.printDetails();
+                            break;
+                            case 1: userLibrary.listAllGames();
+                            break;
+                        }
+                    }
+                } catch(NumberFormatException e) {
+                    System.out.println(input + " is not a valid option. Please input a valid option.");
+                }
+            }
+        }
     }
     
     public void pickUserMenu(){
@@ -160,7 +181,7 @@ public class Menu
         int limit = persons.size();
         System.out.println(limit + ": " + "New Person");
         
-        boolean validInput = false;
+        validInput = false;
         while(!validInput){
             input = reader.getInput();
             try {

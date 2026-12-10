@@ -58,10 +58,10 @@ public class Game
             break;
             default: System.out.println("""
             Invalid platform. The only valid platforms are:
-            0: PC
-            1: Console
-            2: Mobile
-            3: VR""");
+            - PC
+            - Console
+            - Mobile
+            - VR""");
         }
     }
     
@@ -85,12 +85,12 @@ public class Game
             break;
             default: System.out.println("""
             Invalid age rating. The only valid age ratings are:
-            0: EC
-            1: E
-            2: E10+
-            3: T
-            4: M
-            5: AO""");
+            - EC
+            - E
+            - E10+
+            - T
+            - M
+            - AO""");
         }
     }
     
