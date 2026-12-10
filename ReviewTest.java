@@ -27,6 +27,5 @@ public class ReviewTest
         String reviewComment = "This game wasn't so great.";
         review2.addTextReview(reviewComment);
         assertEquals("This game wasn't so great.", review2.getTextReview());
-        assertEquals("This game wasn't so great.", review2.getUsersReviews().get(p2));
     }
 }

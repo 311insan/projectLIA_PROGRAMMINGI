@@ -12,7 +12,6 @@ public class Review
     private Person reviewer;
     private int rating;
     private String textReview;
-    private HashMap<Person, String> usersReviews;
     private LocalDate dateWritten;
 
     /**
@@ -22,21 +21,15 @@ public class Review
     {
         this.reviewer = reviewer;
         rating = rating10;
-        usersReviews = new HashMap<>();
         dateWritten = LocalDate.now();
     }
     
     public void addTextReview(String review){
-        usersReviews.put(reviewer, review);
         textReview = review;
     }
     
     public int getRating10(){
         return rating;
-    }
-    
-    public HashMap<Person, String> getUsersReviews(){
-        return usersReviews;
     }
     
     public String getTextReview(){
