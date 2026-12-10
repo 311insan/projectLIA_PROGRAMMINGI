@@ -1,7 +1,15 @@
 ------------------------------------------------------------------------
 PROJECT TITLE: LIA Project— Game Library
-PURPOSE OF PROJECT: Practicing concepts seen throughout the semester.
 AUTHORS: Khaleah Bajoyo & L. Insan Belaid
 ------------------------------------------------------------------------
-HOW TO START THIS PROJECT: Run the main method.
-USER INSTRUCTIONS:
+
+This project shows on how to go through a game library via command rather than button interaction.
+
+HOW TO START THIS PROJECT: 
+Create a Menu Object and run the main method.
+
+PURPOSE OF PROJECT: 
+Practicing the concepts seen and taught throughout the semester
+                  
+USER INSTRUCTIONS: 
+Upon opening the menu, you can  
