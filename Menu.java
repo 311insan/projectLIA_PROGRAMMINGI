@@ -626,7 +626,7 @@ public class Menu
         }
     }
     
-    public void preDefault(Library owner){
+    public void preDefault(){
         Person person1 = newPerson("Zero1");
         persons.add(person1);
         Person person2 = newPerson("GamerTag");
