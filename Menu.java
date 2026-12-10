@@ -98,7 +98,7 @@ public class Menu
     }
     
     public Game gameOfName(String name){
-        for(Game game : userLibrary.getLibraryGames()){
+        for(Game game : games){
             if(game.getName().equals(name)){
                 return game;
             }
@@ -126,6 +126,15 @@ public class Menu
         }
     }
     
+    public boolean isInLibrary(Game targetGame){
+        for(Game game : userLibrary.getLibraryGames()){
+            if(game == targetGame){
+                return true;
+            }
+        }
+        return false;
+    }
+    
     public Game getSelectedGame(){
         return selectedGame;
     }
@@ -142,6 +151,7 @@ public class Menu
         System.out.println("-LIA Project: Game Library-");
         System.out.println("Welcome! To navigate the menu, please enter the number associated with an option.");
         System.out.println("Enter 'exit' if you wish to close the program.");
+        System.out.println("");
     }
     
     public void printDetails(){
@@ -150,12 +160,18 @@ public class Menu
         System.out.println("");
     }
     
+    public void invalidOption(){
+        System.out.println(input + " is not a valid option. Please input a valid option.");
+    }
+    
     public void navigateLibraries(){
         if(currentUser != null){
             userLibrary = currentUser.getLibrary();
+            printDetails();
             System.out.println("Please select an option:");
             System.out.println("0: print library details");
             System.out.println("1: view library games");
+            System.out.println("2: view all games");
             int limit = 1;
             validInput = false;
             if(input.equals("exit")){
@@ -171,18 +187,83 @@ public class Menu
                     if(option <= limit){
                         switch(option){
                             case 0: userLibrary.printDetails();
+                            validInput = true;
                             break;
-                            case 1: userLibrary.listAllGames();
+                            case 1: selectLibraryGameMenu();
                             break;
                         }
                         System.out.println("");
-                        validInput = true;
                     } else{
-                        System.out.println(input + " is not a valid option. Please input a valid option.");
+                        invalidOption();
                     }
                 } catch(NumberFormatException e) {
-                    System.out.println(input + " is not a valid option. Please input a valid option.");
+                    invalidOption();
                 }
+            }
+        }
+    }
+    
+    public void selectLibraryGameMenu(){
+        System.out.println("Select a game from your library, add a new one to it, or enter 'back' to go back to the main menu");
+        userLibrary.listAllGames();
+        ArrayList<Game> library = userLibrary.getLibraryGames();
+        int limit = library.size();
+        System.out.println(limit + ": add game");
+        while(!validInput){
+            input = reader.getInput();
+            if(input.equals("exit")){
+                return;
+            }
+            if(input.equals("back")){
+                return;
+            }
+            try {
+                int option = Integer.parseInt(input);
+                if(option < limit){
+                    selectedGame = library.get(option);
+                    validInput = true;
+                } else if(option == limit){
+                    if(selectedGame != null && !isInLibrary(selectedGame)){
+                        System.out.println("Would you like to add the game you selected to your library?");
+                        System.out.println("0: yes");
+                        System.out.println("1: no");
+                        
+                        input = reader.getInput();
+                        if(input.equals("exit")){
+                            return;
+                        }
+                        try{
+                            option = Integer.parseInt(input);
+                            switch(option){
+                                case 0: userLibrary.addGame(selectedGame);
+                                System.out.println("The game was added successfully.");
+                                case 1: validInput = true;
+                                break;
+                            }
+                        } catch(NumberFormatException e){
+                            invalidOption();
+                        }
+                    } else{
+                        System.out.println("To avoid duplicates of the same game, make sure you check the list of all games first:");
+                        System.out.println("if the game you wish to add is already there, you may select it before coming back here.");
+                        System.out.println("Or, if you prefer, you may enter its exact name here (case and space sensitive).");
+                        System.out.println("If it is not there, you may decide how to format its name.");
+                        input = reader.getInput();
+                        if(input.equals("exit")){
+                            return;
+                        }
+                        if(input.equals("back")){
+                            return;
+                        }
+                        newGame(input);
+                        System.out.println("The game was added successfully.");
+                        validInput = true;
+                    }
+                }else{
+                    invalidOption();
+                }
+            } catch (NumberFormatException e){
+                invalidOption();
             }
         }
     }
@@ -191,7 +272,7 @@ public class Menu
         System.out.println("Please select a user:");
         listAllPersons();
         int limit = persons.size();
-        System.out.println(limit + ": " + "New Person");
+        System.out.println(limit + ": " + "new user");
         
         validInput = false;
         while(!validInput){
@@ -214,14 +295,15 @@ public class Menu
                             System.out.println("Hello " + currentUser + "!");
                             validInput = true;
                         } else{
+                            newPerson(input);
                             System.out.println("Please make sure to choose a unique name.");
                         }
                     }
                 }else{
-                    System.out.println(input + " is not a valid option. Please input a valid option.");
+                    invalidOption();
                 }
             } catch (NumberFormatException e){
-                System.out.println(input + " is not a valid option. Please input a valid option.");
+                invalidOption();
             }
         }
     }

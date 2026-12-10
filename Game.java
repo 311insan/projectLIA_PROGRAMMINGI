@@ -9,6 +9,7 @@ import java.util.ArrayList;
 public class Game
 {
     // instance variables - replace the example below with your own
+    private static ArrayList<Game> games = new ArrayList<>();
     private String name;
     private String genre;
     private Platform platform;
@@ -26,6 +27,7 @@ public class Game
     {
         reviews = new ArrayList<>();
         setName(name);
+        games.add(this);
     }
     
     //Setter & Getter methods for fields:
@@ -140,11 +142,14 @@ public class Game
         for(Review review : reviews){
             total += review.getRating10();
         }
-        
         rating10 = total /reviews.size();
     }
     
     public int getRating10(){
         return rating10;
+    }
+    
+    public static ArrayList<Game> getGames(){
+        return games;
     }
 }
