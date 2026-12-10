@@ -14,7 +14,7 @@ This project was created as part of our Learning Integrative Assessment (LIA) fo
 
 
 
-Along with the project itself, this repository contains a png file containing the UML of the project.
+Along with the project itself, this repository contains a png file containing its UML.
 
 
 
@@ -28,5 +28,5 @@ Enter a number associated with a given option, or enter *back* to go back to the
 
 * How to exit the program?
 
-Simply enter *exit*.
+Simply enter *exit*, then close the program.
 
