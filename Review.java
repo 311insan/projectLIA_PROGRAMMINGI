@@ -1,4 +1,5 @@
 import java.util.HashMap;
+import java.time.LocalDate;
 
 /**
  * Write a description of class Reviews here.
@@ -12,7 +13,7 @@ public class Review
     private int rating;
     private String textReview;
     private HashMap<Person, String> usersReviews;
-    private String dateWritten;
+    private LocalDate dateWritten;
 
     /**
      * Constructor for objects of class Reviews
@@ -22,6 +23,7 @@ public class Review
         this.reviewer = reviewer;
         rating = rating10;
         usersReviews = new HashMap<>();
+        dateWritten = LocalDate.now();
     }
     
     public void addTextReview(String review){
@@ -45,7 +47,7 @@ public class Review
         return reviewer;
     }
     
-    public String getDateWritten(){
+    public LocalDate getDateWritten(){
         return dateWritten;
     }
     

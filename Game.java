@@ -125,15 +125,16 @@ public class Game
     }
     
     //reviews:
-    public void addReview(Person reviewer, int rating10){
+    public Review addReview(Person reviewer, int rating10){
         Review review = new Review(reviewer, rating10);
         reviews.add(review);
+        return review;
     }
     
     public void listAllReviews(){
         int i = 0;
         for (Review review : reviews){
-            System.out.println(i + ":" + review.getReviewer() + " — " + review.getRating10());
+            System.out.println(i + ":" + review.getDateWritten() + " - " + review.getReviewer() + " — " + review.getRating10() + "/10");
         }
     }
     
@@ -147,6 +148,10 @@ public class Game
     
     public int getRating10(){
         return rating10;
+    }
+    
+    public ArrayList<Review> getReviews(){
+        return reviews;
     }
     
     public static ArrayList<Game> getGames(){

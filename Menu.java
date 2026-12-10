@@ -159,7 +159,8 @@ public class Menu
     
     public void welcome(){
         System.out.println("-LIA Project: Game Library-");
-        System.out.println("Welcome! To navigate the menu, please enter the number associated with an option.");
+        System.out.println("To navigate the menu, please enter the number associated with an option.");
+        System.out.println("If you've selected an option and wish to go back to the main menu, enter 'back'.");
         System.out.println("Enter 'exit' if you wish to close the program.");
         System.out.println("");
     }
@@ -184,7 +185,9 @@ public class Menu
             System.out.println("2: view all games");
             System.out.println("3: start game session (requires selected game)");
             System.out.println("4: view my game sessions");
-            int limit = 4;
+            System.out.println("5: rate a game/add a review (requires selected game)");
+            System.out.println("6: view game reviews (requires selected game)");
+            int limit = 6;
             validInput = false;
             if(input.equals("exit")){
                 return;
@@ -209,6 +212,16 @@ public class Menu
                             break;
                             case 4: gameSessionsMenu();
                             break;
+                            case 5: if(selectedGame != null){
+                                addReviewMenu();
+                            } else{
+                                System.out.println("You must select a game to reivew.");
+                            }
+                            case 6: if(selectedGame != null){
+                                reviewsMenu();
+                            } else{
+                                System.out.println("You must select a game to see its reviews.");
+                            }
                         }
                         System.out.println("");
                     } else{
@@ -217,6 +230,96 @@ public class Menu
                 } catch(NumberFormatException e) {
                     invalidOption();
                 }
+            }
+        }
+    }
+    
+    public void reviewsMenu(){
+        validInput = false;
+        ArrayList<Review> reviews = selectedGame.getReviews();
+        selectedGame.listAllReviews();
+        System.out.println(reviews.size() + ": add review");
+        int limit = reviews.size();
+        while(!validInput){
+            input = reader.getInput();
+            if(input.equals("exit")){
+                validInput = true;
+                return;
+            }
+            if(input.equals("back")){
+                validInput = true;
+                return;
+            }
+            try {
+                int option = Integer.parseInt(input);
+                if(option < limit && option >= 0){
+                    Review review = reviews.get(option);
+                    if(review.getTextReview() != null){
+                        System.out.println(review.getDateWritten() + " - " + review.getReviewer() + " — " + review.getRating10() + "/10");
+                        System.out.println(review.getTextReview());
+                    } else{
+                        System.out.println("This review only has a rating");
+                    }
+                    validInput = true;
+                }else if(option == limit){
+                    addReviewMenu();
+                } else{
+                    invalidOption();
+                }
+            } catch (NumberFormatException e){
+                invalidOption();
+            }
+        }
+    }
+    
+    public void addReviewMenu(){
+        System.out.println("Please provide a rating out of 10, entering only the number");
+        int limit = 10;
+        validInput = false;
+        while(!validInput){
+            input = reader.getInput();
+            if(input.equals("exit")){
+                validInput = true;
+                return;
+            }
+            if(input.equals("back")){
+                validInput = true;
+                return;
+            }
+            try {
+                int option = Integer.parseInt(input);
+                if(option <= limit && option >= 0){
+                    Review review = selectedGame.addReview(currentUser, option);
+                    while(!validInput){
+                        System.out.println("Would you like to add a review?");
+                        System.out.println("0: yes");
+                        System.out.println("1: no");
+                        limit = 1;
+                        input = reader.getInput();
+                        try{
+                            option = Integer.parseInt(input);
+                            if(option <= limit && option >= 0){
+                                switch(option){
+                                    case 0: System.out.println("Enter your review:");
+                                    input = reader.getInput();
+                                    review.addTextReview(input);
+                                    System.out.println("Review created successfully");
+                                    case 1: validInput = true;
+                                    break;
+                                }
+                            } else{
+                                invalidOption();
+                            }
+                        } catch(NumberFormatException e){
+                            invalidOption();
+                        }
+                    }
+                    validInput = true;
+                }else{
+                    invalidOption();
+                }
+            } catch (NumberFormatException e){
+                invalidOption();
             }
         }
     }
@@ -386,7 +489,7 @@ public class Menu
     }
     
     public void selectLibraryGameMenu(){
-        System.out.println("Select a game from your library, add a new one to it, or enter 'back' to go back to the main menu");
+        System.out.println("Select a game from your library or add a new one to it");
         userLibrary.listAllGames();
         ArrayList<Game> library = userLibrary.getLibraryGames();
         int limit = library.size();

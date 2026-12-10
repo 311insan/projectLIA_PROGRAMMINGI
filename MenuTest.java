@@ -45,7 +45,6 @@ public class MenuTest
     {
         Person human = new Person("Human");
         Menu menu1 = new Menu();
-        menu1.newLibrary(human);
         assertEquals(human, menu1.personOfName("Human"));
     }
     
