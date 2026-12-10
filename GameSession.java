@@ -1,4 +1,4 @@
-
+import java.time.LocalDate;
 /**
  * Write a description of class GameSession here.
  *
@@ -13,15 +13,17 @@ public class GameSession
     protected String gameSessionDurationHMS;
     protected Game game;
     protected Person owner;
+    protected LocalDate date;
 
     /**
      * Constructor for objects of class GameSession
      */
-    public GameSession(long startTime, Game game, Person owner)
+    public GameSession(long startTime, Game game, Person owner, LocalDate date)
     {
         this.startTime = startTime;
         this.game = game;
         this.owner = owner;
+        this.date = date;
     }
     
     public void endGameSession(){
@@ -37,8 +39,13 @@ public class GameSession
     
     public void printLog(){
         System.out.println("- GameSession log -");
-        System.out.println("Game: " + game);
+        System.out.println("Date: " + date);
+        System.out.println("Game: " + game.getName());
         System.out.println("Player: " + owner);
         System.out.println("Duration: " + gameSessionDurationHMS);
+    }
+    
+    public String toString(){
+        return date + ": " + game.getName();
     }
 }

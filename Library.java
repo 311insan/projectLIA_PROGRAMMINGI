@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.time.LocalDate;
 
 /**
  * Write a description of class Library here.
@@ -9,6 +10,7 @@ import java.util.ArrayList;
 public class Library
 {
     private ArrayList<Game> libraryGames;
+    private ArrayList<GameSession> gameSessions;
     private int nGames;
     private Person owner;
     private long endTime;
@@ -27,9 +29,17 @@ public class Library
     
     //Start GameSession:
     
-    public void startGameSession(Game game){
-        GameSession gameSession = new GameSession(System.currentTimeMillis(), game, owner);
-        
+    public GameSession startGameSession(Game game){
+        GameSession gameSession = new GameSession(System.currentTimeMillis(), game, owner, LocalDate.now());
+        gameSessions.add(gameSession);
+        return gameSession;
+    }
+    
+    public MultiplayerGameSession startMultiplayerGameSession(Game game, ArrayList<Person> players){
+        MultiplayerGameSession multiplayerGameSession = new MultiplayerGameSession(System.currentTimeMillis(), game, owner, LocalDate.now());
+        gameSessions.add(multiplayerGameSession);
+        multiplayerGameSession.setPlayers(players);
+        return multiplayerGameSession;
     }
     
     //List Games:

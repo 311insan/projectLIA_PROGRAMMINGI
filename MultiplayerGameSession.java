@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.time.LocalDate;
 
 /**
  * Write a description of class MultiplayerGameSession here.
@@ -14,9 +15,9 @@ public class MultiplayerGameSession extends GameSession
     /**
      * Constructor for objects of class MultiplayerGameSession
      */
-    public MultiplayerGameSession(long startTime, Game game, Person owner)
+    public MultiplayerGameSession(long startTime, Game game, Person owner, LocalDate date)
     {
-        super(startTime, game, owner);
+        super(startTime, game, owner, date);
         players = new ArrayList<>();
         players.add(owner);
     }
@@ -35,6 +36,10 @@ public class MultiplayerGameSession extends GameSession
         }
     }
     
+    public void setPlayers(ArrayList<Person> players){
+        this.players = players;
+    }
+    
     public void printPlayers(){
         int i = 0;
         for(Person player : players){
@@ -44,6 +49,7 @@ public class MultiplayerGameSession extends GameSession
     
     public void printLog(){
         System.out.println("- Multiplayer GameSession log -");
+        System.out.println("Date: " + date);
         System.out.println("Game: " + game);
         System.out.println("Started by: " + owner);
         System.out.print("Players: ");

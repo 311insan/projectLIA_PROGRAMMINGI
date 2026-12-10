@@ -1,6 +1,7 @@
 import java.util.HashMap;
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.time.LocalDate;
 
 /**
  * Write a description of class Menu here.
@@ -178,7 +179,8 @@ public class Menu
             System.out.println("0: print library details");
             System.out.println("1: view library games");
             System.out.println("2: view all games");
-            int limit = 2;
+            System.out.println("3: start game session (requires selected game)");
+            int limit = 3;
             validInput = false;
             if(input.equals("exit")){
                 return;
@@ -199,6 +201,7 @@ public class Menu
                             break;
                             case 2: selectFromAllGamesMenu();
                             break;
+                            case 3: startGameSessionMenu();
                         }
                         System.out.println("");
                     } else{
@@ -209,6 +212,57 @@ public class Menu
                 }
             }
         }
+    }
+    
+    public void startGameSessionMenu(){
+        if(selectedGame != null && isInLibrary(selectedGame)){
+            System.out.println("Would you like to start a singleplayer or multiplayer game session?");
+            System.out.println("0: singleplayer game session");
+            System.out.println("1: multiplayer game session");
+            int limit = 1;
+            validInput = false;
+            while(!validInput){
+                input = reader.getInput();
+                if(input.equals("exit")){
+                    validInput = true;
+                    return;
+                }
+                if(input.equals("back")){
+                    validInput = true;
+                    return;
+                }
+                try{
+                    int option = Integer.parseInt(input);
+                    if(option <= limit && option >= 0){
+                        switch(option){
+                            case 0: gameSessionMenu();
+                            break;
+                            case 1: 
+                        }
+                        System.out.println("");
+                    } else{
+                        invalidOption();
+                    }
+                } catch(NumberFormatException e) {
+                    invalidOption();
+                }
+            }
+        } else if(!isInLibrary(selectedGame)){
+            System.out.println("Your selected game is not in your library.");
+        } else {
+            System.out.println("You must select a game to be able to start a game session");
+        }
+    }
+    
+    public void gameSessionMenu(){
+        GameSession gameSession = userLibrary.startGameSession(selectedGame);
+    }
+    
+    public void multiplayerGameSessionMenu(){
+        ArrayList<Person> players = new ArrayList();
+        players.add(currentUser);
+        MultiplayerGameSession multiplayerGameSession = userLibrary.startMultiplayerGameSession(selectedGame, players);
+        
     }
     
     public void selectLibraryGameMenu(){
@@ -309,7 +363,7 @@ public class Menu
     }
     
     public void pickUserMenu(){
-        System.out.println("Please select a user:");
+        System.out.println("Select a user:");
         listAllPersons();
         int limit = persons.size();
         System.out.println(limit + ": " + "new user");
@@ -337,7 +391,7 @@ public class Menu
                             validInput = true;
                         } else{
                             newPerson(input);
-                            System.out.println("Please make sure to choose a unique name.");
+                            System.out.println("Make sure to choose a unique name.");
                         }
                     }
                 }else{
