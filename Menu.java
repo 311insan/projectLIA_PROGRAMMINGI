@@ -37,6 +37,7 @@ public class Menu
     
     public void start(){
         boolean exit = false;
+        preDefault();
         welcome();
         listAllPersons();
         pickUserMenu();
@@ -628,21 +629,14 @@ public class Menu
     
     public void preDefault(){
         Person person1 = newPerson("Zero1");
-        persons.add(person1);
         Person person2 = newPerson("GamerTag");
-        persons.add(person2);
         Person person3 = newPerson("lbcasb");
-        persons.add(person3);
         Person person4 = newPerson("siopachu");
-        persons.add(person4);
+        
         
         Game game1 = newGame("Minecraft");
-        games.add(game1);
         Game game2 = newGame("Resident Evil");
-        games.add(game2);
         Game game3 = newGame("Deltarune");
-        games.add(game3);
         Game game4 = newGame("Signalis");
-        games.add(game4);
     }
 }
