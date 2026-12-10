@@ -634,9 +634,9 @@ public class Menu
         Person person4 = newPerson("siopachu");
         
         
-        Game game1 = newGame("Minecraft");
-        Game game2 = newGame("Resident Evil");
-        Game game3 = newGame("Deltarune");
-        Game game4 = newGame("Signalis");
+        Game game1 = new Game("Minecraft");
+        Game game2 = new Game("Resident Evil");
+        Game game3 = new Game("Deltarune");
+        Game game4 = new Game("Signalis");
     }
 }
