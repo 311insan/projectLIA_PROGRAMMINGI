@@ -25,7 +25,7 @@ public class Menu
     public Menu()
     {
         reader = new InputReader();
-        games = new ArrayList<>();
+        games = Game.getGames();
         persons = Person.getPersons();
     }
     
@@ -50,10 +50,6 @@ public class Menu
         if(exit){
             System.out.println("You may now close the program.");
         }
-    }
-    
-    public void newLibrary(Person owner){
-        Library library = new Library(owner);
     }
     
     public Person newPerson(String name){
@@ -165,8 +161,8 @@ public class Menu
     }
     
     public void printDetails(){
-        System.out.println((currentUser != null)? "Current User: " + currentUser.getName() : "unselected");
-        System.out.println((selectedGame != null)? "Selected Game: " + selectedGame.getName() : "unselected");
+        System.out.println((currentUser != null)? "Current User: " + currentUser.getName() : "Current User: unselected");
+        System.out.println((selectedGame != null)? "Selected Game: " + selectedGame.getName() : "Selected Game: none");
         System.out.println("");
     }
     
@@ -224,9 +220,11 @@ public class Menu
         while(!validInput){
             input = reader.getInput();
             if(input.equals("exit")){
+                validInput = true;
                 return;
             }
             if(input.equals("back")){
+                validInput = true;
                 return;
             }
             try {
@@ -289,6 +287,11 @@ public class Menu
         while(!validInput){
             input = reader.getInput();
             if(input.equals("exit")){
+                validInput = true;
+                return;
+            }
+            if(input.equals("back")){
+                validInput = true;
                 return;
             }
             try {
@@ -315,6 +318,7 @@ public class Menu
         while(!validInput){
             input = reader.getInput();
             if(input.equals("exit")){
+                validInput = true;
                 return;
             }
             try {
@@ -350,7 +354,5 @@ public class Menu
         Person person2 = newPerson("GamerTag");
         Person person3 = newPerson("lbcasb");
         Person person4 = newPerson("siopachu");
-        
-        
     }
 }
