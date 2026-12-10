@@ -22,6 +22,7 @@ public class Library
     {
         libraryGames = new ArrayList<>();
         nGames = 0;
+        setOwner(owner);
     }
     
     //Start GameSession:

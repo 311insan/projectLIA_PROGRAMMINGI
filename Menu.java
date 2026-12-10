@@ -43,7 +43,9 @@ public class Menu
             if(input.equals("exit")){
                 exit = true;
             }
-            navigateLibraries();
+            if(!exit){
+                navigateLibraries();
+            }
         }
         if(exit){
             System.out.println("You may now close the program.");
@@ -150,23 +152,33 @@ public class Menu
     
     public void navigateLibraries(){
         if(currentUser != null){
+            userLibrary = currentUser.getLibrary();
             System.out.println("Please select an option:");
             System.out.println("0: print library details");
             System.out.println("1: view library games");
             int limit = 1;
             validInput = false;
+            if(input.equals("exit")){
+                return;
+            }
             while(!validInput){
                 input = reader.getInput();
+                if(input.equals("exit")){
+                    return;
+                }
                 try{
                     int option = Integer.parseInt(input);
                     if(option <= limit){
-                        validInput = true;
                         switch(option){
                             case 0: userLibrary.printDetails();
                             break;
                             case 1: userLibrary.listAllGames();
                             break;
                         }
+                        System.out.println("");
+                        validInput = true;
+                    } else{
+                        System.out.println(input + " is not a valid option. Please input a valid option.");
                     }
                 } catch(NumberFormatException e) {
                     System.out.println(input + " is not a valid option. Please input a valid option.");
@@ -184,6 +196,9 @@ public class Menu
         validInput = false;
         while(!validInput){
             input = reader.getInput();
+            if(input.equals("exit")){
+                return;
+            }
             try {
                 int option = Integer.parseInt(input);
                 if(option < limit){
@@ -191,11 +206,17 @@ public class Menu
                     currentUser = persons.get(option);
                     System.out.println("Hello " + currentUser + "!");
                 } else if(option == limit){
-                    validInput = true;
                     System.out.println("Welcome! Please enter your name:");
-                    input = reader.getInput();
-                    currentUser = newPerson(input);
-                    System.out.println("Hello " + currentUser + "!");
+                    while(!validInput){
+                        input = reader.getInput();
+                        if(personOfName(input) == null){
+                            currentUser = newPerson(input);
+                            System.out.println("Hello " + currentUser + "!");
+                            validInput = true;
+                        } else{
+                            System.out.println("Please make sure to choose a unique name.");
+                        }
+                    }
                 }else{
                     System.out.println(input + " is not a valid option. Please input a valid option.");
                 }
