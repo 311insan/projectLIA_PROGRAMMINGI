@@ -97,6 +97,16 @@ public class Menu
         }
     }
     
+    public void listAllGames(){
+        int i = 0;
+        if(games != null){
+            for(Game game : games){
+                System.out.println(i + ": " + game.getName());
+                i++;
+            }
+        }
+    }
+    
     public Game gameOfName(String name){
         for(Game game : games){
             if(game.getName().equals(name)){
@@ -172,7 +182,7 @@ public class Menu
             System.out.println("0: print library details");
             System.out.println("1: view library games");
             System.out.println("2: view all games");
-            int limit = 1;
+            int limit = 2;
             validInput = false;
             if(input.equals("exit")){
                 return;
@@ -184,12 +194,14 @@ public class Menu
                 }
                 try{
                     int option = Integer.parseInt(input);
-                    if(option <= limit){
+                    if(option <= limit && option >= 0){
                         switch(option){
                             case 0: userLibrary.printDetails();
                             validInput = true;
                             break;
                             case 1: selectLibraryGameMenu();
+                            break;
+                            case 2: selectFromAllGamesMenu();
                             break;
                         }
                         System.out.println("");
@@ -219,7 +231,7 @@ public class Menu
             }
             try {
                 int option = Integer.parseInt(input);
-                if(option < limit){
+                if(option < limit && option >= 0){
                     selectedGame = library.get(option);
                     validInput = true;
                 } else if(option == limit){
@@ -268,6 +280,31 @@ public class Menu
         }
     }
     
+    public void selectFromAllGamesMenu(){
+        System.out.println("These are all the games known by this program across libraries. You may select one");
+        listAllGames();
+        int limit = games.size();
+        
+        validInput = false;
+        while(!validInput){
+            input = reader.getInput();
+            if(input.equals("exit")){
+                return;
+            }
+            try {
+                int option = Integer.parseInt(input);
+                if(option <= limit && option >= 0){
+                    validInput = true;
+                    selectedGame = games.get(option);
+                }else{
+                    invalidOption();
+                }
+            } catch (NumberFormatException e){
+                invalidOption();
+            }
+        }
+    }
+    
     public void pickUserMenu(){
         System.out.println("Please select a user:");
         listAllPersons();
@@ -282,7 +319,7 @@ public class Menu
             }
             try {
                 int option = Integer.parseInt(input);
-                if(option < limit){
+                if(option < limit && option >= 0){
                     validInput = true;
                     currentUser = persons.get(option);
                     System.out.println("Hello " + currentUser + "!");
